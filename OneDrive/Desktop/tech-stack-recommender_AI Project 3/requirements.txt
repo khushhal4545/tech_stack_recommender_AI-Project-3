@@ -1,16 +1,13 @@
 # Tech Stack Recommender — Dependencies
 #
-# This project intentionally uses ONLY the Python standard library
-# (csv, math, collections) to demonstrate TF-IDF and Cosine Similarity
-# from first principles, as required by Project 3's "pure algorithmic
-# logic" goal.
+# The core engine (recommender.py) uses ONLY the Python standard
+# library (csv, math, collections) to demonstrate TF-IDF and Cosine
+# Similarity from first principles, as required by Project 3's
+# "pure algorithmic logic" goal.
 #
-# No external packages are required to run recommender.py or
-# test_recommender.py.
-#
-# If you'd like to extend this project with a web UI or data
-# visualization later, you might add packages such as:
-#
-# flask>=3.0.0
-# pandas>=2.0.0
-# matplotlib>=3.8.0
+# The dependencies below are ONLY needed to run the optional
+# Streamlit web UI (app.py). The CLI version (recommender.py)
+# works with zero installs.
+
+streamlit>=1.50.0
+plotly>=6.0.0

@@ -26,19 +26,19 @@ class TestCoreMath(unittest.TestCase):
         self.assertEqual(magnitude([0, 0, 0]), 0.0)
 
     def test_cosine_similarity_identical_vectors(self):
-      
+        
         self.assertAlmostEqual(cosine_similarity([1, 1, 0], [1, 1, 0]), 1.0)
 
     def test_cosine_similarity_orthogonal_vectors(self):
-      
+     
         self.assertAlmostEqual(cosine_similarity([1, 0], [0, 1]), 0.0)
 
     def test_cosine_similarity_zero_vector_cold_start(self):
-        
+       
         self.assertEqual(cosine_similarity([0, 0, 0], [1, 2, 3]), 0.0)
 
     def test_cosine_similarity_ignores_magnitude(self):
-   
+       
         self.assertAlmostEqual(cosine_similarity([1, 1], [2, 2]), 1.0)
 
     def test_tf_basic(self):
@@ -56,7 +56,7 @@ class TestCoreMath(unittest.TestCase):
         ]
         vocab = ["python", "sql", "java", "aws"]
         idf = compute_idf(dataset, vocab)
-        
+      
         self.assertGreater(idf["sql"], idf["python"])
 
 

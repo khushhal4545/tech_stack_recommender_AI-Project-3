@@ -23,7 +23,6 @@ import math
 from collections import Counter
 
 
-# STEP 1: INGESTION
 
 
 def load_dataset(filepath="raw_skills.csv"):
@@ -72,8 +71,6 @@ def get_user_input(min_inputs=3):
     return user_skills
 
 
-# STEP 2: VECTOR MAPPING (TF-IDF)
-
 
 def build_vocabulary(dataset, user_skills):
     """
@@ -114,7 +111,7 @@ def compute_idf(dataset, vocab):
     idf = {}
     for term in vocab:
         doc_count = sum(1 for item in dataset if term in item["skills"])
-       
+        
         doc_count = max(doc_count, 1)
         idf[term] = math.log(total_docs / doc_count) if total_docs > 0 else 0.0
     return idf
@@ -127,8 +124,6 @@ def vectorize(tf_scores, idf_scores, vocab):
     """
     return [tf_scores[term] * idf_scores[term] for term in vocab]
 
-
-# STEP 3: SIMILARITY ENGINE (COSINE SIMILARITY)
 
 
 def dot_product(vec_a, vec_b):
@@ -155,12 +150,9 @@ def cosine_similarity(vec_a, vec_b):
     mag_a = magnitude(vec_a)
     mag_b = magnitude(vec_b)
     if mag_a == 0 or mag_b == 0:
-        return 0.0 
+        return 0.0  
     return dot_product(vec_a, vec_b) / (mag_a * mag_b)
 
-
-
-# STEP 4: SCORING, SORTING & FILTERING (RANKING PIPELINE)
 
 
 def recommend(user_skills, dataset, top_n=3):
@@ -177,15 +169,14 @@ def recommend(user_skills, dataset, top_n=3):
     vocab = build_vocabulary(dataset, user_skills)
     idf_scores = compute_idf(dataset, vocab)
 
-    # Vectorize the user profile
+  
     user_tf = compute_tf(user_skills, vocab)
     user_vector = vectorize(user_tf, idf_scores, vocab)
 
-    # Handle Cold Start: empty/unmatched profile
+  
     if magnitude(user_vector) == 0:
         return []
 
-    # Step 2: Scoring - compare user vector against every item
     scored_items = []
     for item in dataset:
         item_tf = compute_tf(item["skills"], vocab)
@@ -193,16 +184,51 @@ def recommend(user_skills, dataset, top_n=3):
         score = cosine_similarity(user_vector, item_vector)
         scored_items.append((item["role"], score))
 
-    # Step 3: Sorting - descending by similarity score
+   
     scored_items.sort(key=lambda pair: pair[1], reverse=True)
 
-    # Step 4: Filtering - drop zero-score (no real overlap) matches,
-    # then cut off at Top-N to prevent choice overload
+    
     nonzero_matches = [pair for pair in scored_items if pair[1] > 0]
     return nonzero_matches[:top_n]
 
 
-# OUTPUT DISPLAY
+def recommend_detailed(user_skills, dataset, top_n=3):
+    """
+    Same pipeline as recommend(), but returns richer detail per role:
+    the similarity score AND which specific skills overlapped between
+    the user profile and that role (useful for explainable UI output).
+
+    Returns:
+        list of dicts:
+        [{"role": str, "score": float, "matched_skills": [str, ...]}, ...]
+    """
+    user_skill_set = set(user_skills)
+    vocab = build_vocabulary(dataset, user_skills)
+    idf_scores = compute_idf(dataset, vocab)
+
+    user_tf = compute_tf(user_skills, vocab)
+    user_vector = vectorize(user_tf, idf_scores, vocab)
+
+    if magnitude(user_vector) == 0:
+        return []
+
+    scored_items = []
+    for item in dataset:
+        item_tf = compute_tf(item["skills"], vocab)
+        item_vector = vectorize(item_tf, idf_scores, vocab)
+        score = cosine_similarity(user_vector, item_vector)
+        matched = sorted(user_skill_set.intersection(item["skills"]))
+        scored_items.append({
+            "role": item["role"],
+            "score": score,
+            "matched_skills": matched,
+            "all_skills": item["skills"],
+        })
+
+    scored_items.sort(key=lambda d: d["score"], reverse=True)
+    nonzero = [d for d in scored_items if d["score"] > 0]
+    return nonzero[:top_n]
+
 
 
 def display_recommendations(recommendations):
@@ -222,9 +248,6 @@ def display_recommendations(recommendations):
         print(f"   Match Score: {match_pct}%  [{bar}]")
     print()
 
-
-
-# MAIN ENTRY POINT
 
 
 def main():

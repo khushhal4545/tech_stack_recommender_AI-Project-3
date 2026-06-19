@@ -1,4 +1,4 @@
-# Tech Stack Recommender 
+# Tech Stack Recommender 🧭
 
 > **DecodeLabs Industrial Training Kit — Artificial Intelligence, Project 3**
 > *AI Recommendation Logic: Content-Based Filtering with TF-IDF & Cosine Similarity*
@@ -10,7 +10,7 @@ the Project 3 brief.
 
 ---
 
-## Goal
+## 🎯 Goal
 
 Create a simple recommendation system based on user preferences:
 
@@ -18,7 +18,7 @@ Create a simple recommendation system based on user preferences:
 - Match preferences using logic/similarity (TF-IDF + Cosine Similarity)
 - Display ranked, recommended job roles
 
-##  How It Works — The IPO Pipeline
+## 🏗️ How It Works — The IPO Pipeline
 
 This engine follows the **Input → Process → Output** architecture taught in
 the training kit:
@@ -63,20 +63,21 @@ cos(θ) = (A · B) / (‖A‖ ‖B‖)
 
 ---
 
-##  Project Structure
+## 📂 Project Structure
 
 ```
 tech-stack-recommender/
-├── recommender.py        # Core engine: TF-IDF + Cosine Similarity pipeline
+├── app.py                 # Streamlit web UI (polished, interactive)
+├── recommender.py         # Core engine: TF-IDF + Cosine Similarity pipeline
 ├── raw_skills.csv         # Dataset: job roles mapped to their key skills
 ├── test_recommender.py    # Unit tests for the math & pipeline
-├── requirements.txt        # Dependencies (none beyond Python stdlib)
+├── requirements.txt       # Dependencies (streamlit + plotly for the UI)
 ├── README.md
 ├── LICENSE
 └── .gitignore
 ```
 
-##  Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 - Python 3.8+
@@ -85,13 +86,33 @@ tech-stack-recommender/
 ```bash
 git clone https://github.com/khushhal4545/tech-stack-recommender.git
 cd tech-stack-recommender
+pip install -r requirements.txt
 ```
 
-No external packages are required — the engine is built entirely with
-Python's standard library (`csv`, `math`, `collections`) to demonstrate the
-underlying mathematics directly.
+> The core engine (`recommender.py`) itself needs **zero external
+> packages** — it's built entirely on Python's standard library
+> (`csv`, `math`, `collections`) to demonstrate the math directly.
+> `streamlit` and `plotly` are only required for the optional web UI.
 
-### Run it
+---
+
+##  Option A — Streamlit Web UI (recommended)
+
+A polished, interactive interface with skill pills, a live match-score
+chart, and explainable "matched vs. missing skills" breakdowns per role.
+
+```bash
+streamlit run app.py
+```
+
+This opens the app in your browser at `http://localhost:8501`. Pick
+skills from the dropdown (or type custom ones), set how many
+recommendations you want, and click **Generate Recommendations**.
+
+##  Option B — Command-Line Interface
+
+For a quick terminal-based run:
+
 ```bash
 python3 recommender.py
 ```
@@ -108,8 +129,6 @@ Skill #4: done
 Example output:
 
 ```
-
-  TOP RECOMMENDED CAREER PATHS
 
 
 1. Cloud Architect
